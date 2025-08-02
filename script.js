@@ -3,24 +3,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const cityInput = document.getElementById('city');
     const weatherInfo = document.getElementById('weather-info');
 
-    // Clé API fictive (utilisez votre propre clé en production)
+    // Clé API fictive (à remplacer par votre clé réelle si vous utilisez une vraie API)
     const apiKey = 'votre_cle_api';
 
+    // Événement au clic sur le bouton "Rechercher"
     searchBtn.addEventListener('click', () => {
         const city = cityInput.value.trim();
-        if (!city) return;
+        if (!city) {
+            weatherInfo.innerHTML = '<p>⚠️ Veuillez entrer une ville.</p>';
+            return;
+        }
         fetchWeather(city);
     });
 
+    // Fonction pour récupérer les données météo
     async function fetchWeather(city) {
         try {
             weatherInfo.innerHTML = '<p>Chargement...</p>';
-            // Simulation d'une réponse API (à remplacer par une vraie API)
-            // Exemple réel :
+
+            // Simulation d'appel API (utilisez une vraie API si disponible)
+            // Exemple d'appel réel :
             // const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`);
             // const data = await response.json();
 
-            // Données fictives pour le test
+            // Données fictives pour l'exercice
             const data = {
                 location: { name: city, country: 'France' },
                 current: { temp_c: 22, condition: { text: 'Ensoleillé' } }
@@ -28,11 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             displayWeather(data);
         } catch (error) {
-            weatherInfo.innerHTML = '<p>Erreur de chargement des données météo</p>';
+            weatherInfo.innerHTML = '<p>❌ Erreur lors du chargement des données météo</p>';
             console.error('Erreur:', error);
         }
     }
 
+    // Fonction pour afficher les données météo
     function displayWeather(data) {
         const html = `
             <h2>${data.location.name}, ${data.location.country}</h2>
